@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class Kafe16 {
-   public static void Menu (String namaPelanggan, boolean isMember){
+   public static void Menu (String namaPelanggan, boolean isMember, int jamKunjung) {
    System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
@@ -28,15 +28,25 @@ public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {   /
 
     public static void main(String[] args) {                                       // (4)
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
-
-        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+        Menu("Andi", true, 15);
+        
+        int totalBayar = 0;
+    while (true) {
+        System.out.print("Masukkan nomor menu (0 = selesai): ");
         int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+
+        if (pilihanMenu == 0) {
+            break;
+        }
+        if (pilihanMenu < 1 || pilihanMenu > 6) {
+            System.out.println("Menu tidak tersedia");
+            continue;
+        }
+
+        System.out.print("Masukkan jumlah item: ");
         int banyakItem = sc.nextInt();
-
-        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
-
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        totalBayar += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
     }
+    System.out.println("Total keseluruhan pesanan: Rp" + totalBayar);
+}
 }
