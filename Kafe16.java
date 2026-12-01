@@ -1,16 +1,13 @@
 import java.util.Scanner;
 
 public class Kafe16 {
-   public static void Menu (String namaPelanggan, boolean isMember, int jamKunjung){
+   public static void Menu (String namaPelanggan, boolean isMember){
    System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-    }
 }
+   }
      public static void Menu(){
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -22,20 +19,24 @@ public class Kafe16 {
         System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }  
-public static void main(String[] args) {
-    Scanner sc = new Scanner (System.in);
+public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {   // (3)
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
 
-        System.out.print("Nama pelanggan : ");
-        String nama = sc.nextLine();
-        System.out.print("Member (y/n)   : ");
-        boolean isMember = sc.next().equalsIgnoreCase("y");
-        System.out.print("Jam kunjung    : ");
-        int jam = sc.nextInt();
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
 
-        Menu(nama, isMember, jam);
+    public static void main(String[] args) {                                       // (4)
+        Scanner sc = new Scanner(System.in);
+        Menu("Andi", true);
+
+        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
     }
 }
-        
-     
-    
-      
