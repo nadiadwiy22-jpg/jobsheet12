@@ -6,9 +6,9 @@ public class PengunjungCafe16 {
         }
     }
 
-    public static void main(String[]args) {
-        daftarPengunjung("Ali", "Budi", "Citra");
-        daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+    public static void main(String[] args) {
+        String[] tamu = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(tamu);
     }
 }
+
