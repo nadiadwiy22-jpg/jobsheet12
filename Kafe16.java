@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
 public class Kafe16 {
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung){
-        System.out.println("Selamat datang, " + namaPelanggan + "!");
+   public static void Menu (String namaPelanggan, boolean isMember, int jamKunjung){
+   System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
@@ -21,9 +21,9 @@ public class Kafe16 {
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
-    }
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    }  
+public static void main(String[] args) {
+    Scanner sc = new Scanner (System.in);
 
         System.out.print("Nama pelanggan : ");
         String nama = sc.nextLine();
@@ -34,8 +34,8 @@ public class Kafe16 {
 
         Menu(nama, isMember, jam);
     }
+}
         
-    }
      
     
       
